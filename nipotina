@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Sito per la mia nipotina</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+/* Prima schermata */
+#prima {
+    padding-top: 120px;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 22px;
+    margin: 20px;
+    cursor: pointer;
+    border-radius: 15px;
+    border: none;
+    background-color: pink;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: violet;
+    color: white;
+}
+
+/* Seconda schermata */
+#seconda {
+    display: none;
+    height: 100vh;
+    background: linear-gradient(45deg, pink, violet, purple);
+    overflow: hidden;
+    position: relative;
+    color: white;
+}
+
+/* Scritta centrale */
+.scritta {
+    position: absolute;
+    top: 40%;
+    width: 100%;
+    font-size: 42px;
+    font-weight: bold;
+}
+
+/* Palloncini */
+.balloon {
+    width: 70px;
+    height: 90px;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -120px;
+    animation: salita 7s infinite;
+}
+
+@keyframes salita {
+    from { bottom: -120px; }
+    to { bottom: 110vh; }
+}
+</style>
+
+<script>
+function vaiSeconda() {
+    document.getElementById("prima").style.display = "none";
+    document.getElementById("seconda").style.display = "block";
+}
+</script>
+
+</head>
+<body>
+
+<div id="prima">
+    <h1>con pisellino o senza</h1>
+    <button onclick="vaiSeconda()">Con</button>
+    <button onclick="vaiSeconda()">Senza</button>
+</div>
+
+<div id="seconda">
+    <div class="scritta">❤️ è una passerotta ❤️</div>
+
+    <div class="balloon" style="left:10%; background:pink;"></div>
+    <div class="balloon" style="left:25%; background:violet; animation-delay:1s;"></div>
+    <div class="balloon" style="left:40%; background:purple; animation-delay:2s;"></div>
+    <div class="balloon" style="left:60%; background:pink; animation-delay:3s;"></div>
+    <div class="balloon" style="left:75%; background:violet; animation-delay:4s;"></div>
+</div>
+
+</body>
+</html>
